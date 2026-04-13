@@ -25,6 +25,7 @@
             color: var(--text-main);
             -webkit-font-smoothing: antialiased; 
             height: 100vh;
+            height: 100dvh; /* 加入 100dvh 解決手機瀏覽器網址列高度問題 */
             display: flex;
             flex-direction: column;
             overflow: hidden; /* 隱藏滾動條，確保像簡報一樣 */
@@ -66,9 +67,11 @@
            設定畫面 (Setup View)
            ========================================= */
         #setup-view {
-            justify-content: center;
-            align-items: center;
+            display: flex;
+            flex-direction: column;
             padding: 20px;
+            overflow-y: auto; /* 允許超出畫面時捲動 */
+            -webkit-overflow-scrolling: touch; /* iOS 順暢捲動 */
         }
         .setup-card {
             background: white;
@@ -78,6 +81,7 @@
             max-width: 800px;
             width: 100%;
             text-align: center;
+            margin: auto; /* 確保安全置中，避免頂部被裁切 */
         }
         .setup-card h1 { color: var(--dark-color); font-size: 2.5rem; margin: 0 0 10px 0; }
         .setup-card .subtitle { color: var(--primary-color); font-size: 1.2rem; font-weight: bold; margin-bottom: 30px; }
@@ -122,16 +126,18 @@
             flex: 1;
             padding: 20px 30px;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden; /* 改為 hidden，讓捲動發生在特定區塊內 */
+            flex-direction: column; /* 改為 column 以利安全捲動 */
+            overflow-y: auto; /* 改為 auto 允許捲動 */
+            -webkit-overflow-scrolling: touch; /* iOS 順暢捲動 */
         }
 
         /* 題目容器：根據模式動態排版 */
         .puzzle-layout {
             display: flex;
             width: 100%;
-            height: 100%; /* 填滿高度以利滾動計算 */
+            min-height: 100%; /* 填滿高度 */
+            height: auto;
+            margin: auto; /* 自動安全置中 */
             max-width: 1400px;
             gap: 40px;
             align-items: stretch; /* 允許左右兩側自己決定對齊 */
@@ -291,13 +297,13 @@
            ========================================= */
         @media screen and (max-width: 900px) {
             .game-content {
-                overflow-y: auto; /* 手機版讓整個內容區可以捲動 */
                 padding: 15px;
+                display: block; /* 手機版取消 flex，避免過度計算高度導致無法捲動到底部 */
             }
             .puzzle-layout {
                 flex-direction: column; /* 改為上下排列 */
                 justify-content: flex-start;
-                height: auto; /* 解除高度限制，讓內容撐開 */
+                margin: 0 auto; /* 手機版改為靠上對齊，自然往下延伸 */
                 gap: 20px;
             }
             .puzzle-layout.center-mode {
